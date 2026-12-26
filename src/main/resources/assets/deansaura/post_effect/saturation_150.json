@@ -1,0 +1,47 @@
+{
+ "targets": {
+  "swap": {}
+ },
+ "passes": [
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "deansaura:post/saturation",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main"
+    }
+   ],
+   "output": "swap",
+   "uniforms": {
+    "SatConfig": [
+     {
+      "name": "Saturation",
+      "type": "float",
+      "value": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "deansaura:post/saturation",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "swap"
+    }
+   ],
+   "output": "minecraft:main",
+   "uniforms": {
+    "SatConfig": [
+     {
+      "name": "Saturation",
+      "type": "float",
+      "value": 1.0
+     }
+    ]
+   }
+  }
+ ]
+}
